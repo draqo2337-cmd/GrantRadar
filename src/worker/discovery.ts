@@ -46,12 +46,15 @@ export async function selectDueSources(db: D1Database, maxSources: number) {
      WHERE status = 'running' AND lock_expires_at < datetime('now','-10 minutes')`
   );
   // Find enabled sources without a successful job in the current hour window.
+  // robots.txt must have been reviewed before a source is ever fetched (EDIT.md:
+  // "Respect source terms, robots.txt"). Unreviewed sources are never selected.
   const jobKeyBase = `discovery-${hourWindow()}`;
   const due = await all<{ id: number; name: string; adapter_status: string }>(
     db,
     `SELECT s.id, s.name, s.adapter_status
      FROM sources s
      WHERE s.enabled = 1
+       AND s.robots_reviewed = 1
        AND NOT EXISTS (
          SELECT 1 FROM discovery_jobs j
          WHERE j.source_id = s.id

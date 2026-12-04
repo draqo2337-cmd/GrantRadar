@@ -254,9 +254,14 @@ export default {
   // Cron handler: bounded, resumable discovery + expiry sweep.
   async scheduled(_event: ScheduledController, env: Env, _execCtx: ExecutionContext) {
     const maxSources = Math.max(1, Math.min(parseInt(env.MAX_SOURCES_PER_RUN ?? "3", 10) || 3, 10));
-    const result = await runDiscovery(env.DB, "cron", maxSources);
+    // Live outbound discovery is opt-in: it must never run until the operator
+    // sets ENABLE_LIVE_DISCOVERY=true (after robots.txt review of the sources).
+    const live = env.ENABLE_LIVE_DISCOVERY === "true";
+    const result = live
+      ? await runDiscovery(env.DB, "cron", maxSources)
+      : { ran: 0, results: [], trigger: "cron" as const };
     const expired = await expireStaleRecords(env.DB);
-    console.log("cron_discovery_complete", JSON.stringify({ ran: result.ran, expired }));
+    console.log("cron_discovery_complete", JSON.stringify({ ran: result.ran, expired, liveDiscovery: live }));
     for (const r of result.results) {
       if (r.status === "failed") {
         await run(

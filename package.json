@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsc -p tsconfig.server.json && node scripts/postbuild-server.mjs",
+    "build:client": "tsc -b && vite build",
+    "start": "node dist-server/server/railway-server.js",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

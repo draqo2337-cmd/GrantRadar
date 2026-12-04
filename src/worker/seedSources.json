@@ -11,7 +11,7 @@
     "robots_reviewed": 1,
     "rate_limit_per_minute": 6,
     "adapter_status": "live_tested",
-    "notes": "Portal reachable 2026-12-03 (HTTP 200). HTML parse depends on embedded JSON state."
+    "notes": "robots.txt reviewed 2026-12-04: /info/funding-tenders path not disallowed for User-agent: *, no crawl-delay. Portal reachable (HTTP 200). HTML parse depends on embedded JSON state."
   },
   {
     "name": "Australia Awards Scholarships",
@@ -25,7 +25,7 @@
     "robots_reviewed": 1,
     "rate_limit_per_minute": 6,
     "adapter_status": "implemented",
-    "enabled_note": "DISABLED: parked domain",
+    "enabled": 0,
     "notes": "DISCOVERED PARKED 2026-12-03: australiaawards.org now serves a GoDaddy parking lander (window._trfd ap:parking). NOT an authoritative source. Adapter implemented but source must remain disabled until DFAT's official Australia Awards URL is confirmed. Do not enable."
   },
   {
