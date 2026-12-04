@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* GrantRadar semantic theme tokens (PROJECT.md §7: light + dark) */
+:root {
+  --gr-bg: #f8f8fa;
+  --gr-surface: #ffffff;
+  --gr-surface-2: #f1f1f5;
+  --gr-text: #18181b;
+  --gr-muted: #52525b;
+  --gr-border: rgba(0, 0, 0, 0.1);
+  --gr-accent: #4f46e5;
+  --gr-success: #059669;
+  --gr-urgency: #b45309;
+  --gr-error: #b91c1c;
+  color-scheme: light;
+}
+
+html.dark {
+  --gr-bg: #09090b;
+  --gr-surface: #121217;
+  --gr-surface-2: #18181f;
+  --gr-text: #f4f4f5;
+  --gr-muted: #a1a1aa;
+  --gr-border: rgba(255, 255, 255, 0.08);
+  --gr-accent: #6366f1;
+  --gr-success: #10b981;
+  --gr-urgency: #f59e0b;
+  --gr-error: #ef4444;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--gr-bg);
+  color: var(--gr-text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+}
+
+.mono {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.card {
+  background: var(--gr-surface);
+  border: 1px solid var(--gr-border);
+  border-radius: 0.75rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--gr-border);
+}
+
+/* Visible focus in both themes (PROJECT.md §7 accessibility) */
+:focus-visible {
+  outline: 2px solid var(--gr-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+a { color: var(--gr-accent); }

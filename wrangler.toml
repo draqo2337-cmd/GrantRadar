@@ -1,0 +1,30 @@
+name = "grantradar"
+main = "src/worker/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# --- Cloudflare Pages assets (SPA) served by the same Worker (free tier friendly) ---
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# --- D1 database (free tier) ---
+[[d1_databases]]
+binding = "DB"
+database_name = "grantradar-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# --- Scheduled discovery: Cloudflare Cron Triggers (free tier) ---
+# Every 6 hours. The job itself is bounded and resumable; it processes at most
+# MAX_SOURCES_PER_RUN sources per invocation and picks up the rest next run.
+[triggers]
+crons = ["0 */6 * * *"]
+
+# --- Environment variables (non-secret). Secrets go via `wrangler secret put`. ---
+[vars]
+MAX_SOURCES_PER_RUN = "3"
+FETCH_TIMEOUT_MS = "15000"
+ADMIN_TOKEN_HASH = ""
+ENABLE_LIVE_DISCOVERY = "false"

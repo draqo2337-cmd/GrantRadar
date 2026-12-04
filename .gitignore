@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+tsconfig.tsbuildinfo
+
+# Wrangler local state (D1 data, logs) — never commit
+.wrangler/
+
+# Secrets and local env files
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Test artifacts
+coverage/
